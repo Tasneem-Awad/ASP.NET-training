@@ -1,0 +1,66 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model hope2025.Models.StudentModel
+<html>
+    <head>
+
+    </head>
+<body>
+    <form asp-action="Addnewstudent"> 
+   
+        <div class=" row">
+        <div class="col-md-4">
+            first name
+            <span class="text-danger">*</span>
+            <input type="text" id="txtfirstname" asp-for="firstname"  class="form-control" />
+            <span asp-validation-for="firstname" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            second name
+            <span class="text-danger">*</span>
+            <input type="text" asp-for="secondname" class="form-control" />
+            <span asp-validation-for="secondname" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            last name
+            <span class="text-danger">*</span>
+            <input type="text" asp-for="lastname" class="form-control" />
+            <span asp-validation-for="lastname" class="text-danger"></span>
+    </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            date of birth
+            <span class="text-danger">*</span>
+            <input type="date" asp-for="dateofbirth" class="form-control" />
+            <span asp-validation-for="dateofbirth" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+          email
+            <span class="text-danger">*</span>
+            <input type="text" asp-for="email" class="form-control" />
+            <span asp-validation-for="email" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="row">
+       <div class="col-md-12">
+           <input type="submit" class="btn btn-primary" value="submit" />
+       </div>
+    </div>
+   </form>
+   @*  <script type="text/javascript" >
+        function checkvalid(){
+            if(document.getElementById('txtfirstname').value=='')
+            alert('is requierd');
+            else alert('thank you');
+        }
+    </script> *@
+    </body>
+    @section scripts{
+@{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }}
+</html>
